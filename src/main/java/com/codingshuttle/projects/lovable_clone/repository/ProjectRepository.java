@@ -29,4 +29,5 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
             AND p.deletedAt IS NULL
             """)
 Optional<Project> findAccessibleProjectById(@Param("projectId") Long projectId, @Param("userId") Long userId);
+
 }

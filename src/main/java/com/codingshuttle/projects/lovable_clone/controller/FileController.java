@@ -2,8 +2,7 @@ package com.codingshuttle.projects.lovable_clone.controller;
 
 import com.codingshuttle.projects.lovable_clone.dto.project.FileContentResponse;
 import com.codingshuttle.projects.lovable_clone.dto.project.FileNode;
-import com.codingshuttle.projects.lovable_clone.dto.project.FileTreeResponse;
-import com.codingshuttle.projects.lovable_clone.service.FileService;
+import com.codingshuttle.projects.lovable_clone.service.ProjectFileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,19 +17,19 @@ import java.util.List;
 @RequiredArgsConstructor
 public class FileController {
 
-    private FileService fileService;
+    private ProjectFileService projectFileService;
 
 
     @GetMapping
     public ResponseEntity<List<FileNode>> getFileTree(@PathVariable Long projectId) {
         Long userId = 1L;
-        return ResponseEntity.ok(fileService.getFileTree(projectId,userId));
+        return ResponseEntity.ok(projectFileService.getFileTree(projectId,userId));
     }
 
     @GetMapping("/{*path}")
     public ResponseEntity<FileContentResponse> getFileByPath(@PathVariable Long projectId, @PathVariable String path) {
         Long userId = 1L;
         // Implementation to get file by path goes here
-        return ResponseEntity.ok(fileService.getFileContnt(projectId,path,userId));
+        return ResponseEntity.ok(projectFileService.getFileContnt(projectId,path,userId));
     }
 }

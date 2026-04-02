@@ -29,10 +29,6 @@ public class SecurityExpressions {
     }
     public boolean canEditProject(Long projectId) {
         return hasPermission(projectId, ProjectPermission.EDIT);
-//        Long userId=authUtil.getCurrentUserId();
-//        return projectMemberRepository.findRoleProjectIdAndUserId(projectId,userId).
-//                map(role ->role.getPermissions().contains(ProjectPermission.EDIT))
-//                        .orElse(false) ;
     }
     public boolean canDeleteProject(Long projectId) {
         return hasPermission(projectId, ProjectPermission.DELETE);
