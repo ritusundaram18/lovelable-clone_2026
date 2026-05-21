@@ -6,9 +6,9 @@ import com.codingshuttle.projects.lovable_clone.dto.project.FileNode;
 import java.util.List;
 
 public interface ProjectFileService {
-    List<FileNode> getFileTree(Long projectId, Long userId);
+    List<FileNode> getFileTree(Long projectId);
 
-    FileContentResponse getFileContnt(Long projectId, String path, Long userId);
+    FileContentResponse getFileContnt(Long projectId, String path);
 
     void saveFile(Long projectId, String filePath, String fileContent);
 }

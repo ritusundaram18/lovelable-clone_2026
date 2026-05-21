@@ -38,7 +38,10 @@ public class ChatMessage {
 //    @OneToMany(mappedBy = "chatMessage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
 //    @OrderBy("sequenceOrder ASC")
 //    List<ChatEvent> events; // empty unless ASSISTANT role
-//
+    @OneToMany(mappedBy = "chatMessage", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OrderBy("sequenceOrder ASC")
+    List<ChatEvent> events;
+
     @Column(columnDefinition = "text")
     String content; // NULL unless USER role
 

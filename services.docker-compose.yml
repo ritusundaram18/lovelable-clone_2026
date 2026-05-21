@@ -2,8 +2,8 @@ version: '3.9'
 
 services:
   pgvector:
-    image: pgvector/pgvector:0.8.1-pg18-trixie
-    container_name: pgvector-db-lovable
+    image: pgvector/pgvector:0.8.2-pg18-trixie
+    container_name: pgvector-db-new
     environment:
       POSTGRES_DB: pgvector-test
       POSTGRES_USER: user
@@ -16,14 +16,14 @@ services:
 
   minio:
     image: quay.io/minio/minio:latest
-    container_name: minio-lovable
+    container_name: minio-new
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: minioadmin
       MINIO_ROOT_PASSWORD: minioadmin123
     ports:
-      - "9003:9003"    # API
-      - "9001:9001"    # Console
+      - "9002:9000"
+      - "9003:9001"
     volumes:
       - minio-data:/data
     restart: unless-stopped

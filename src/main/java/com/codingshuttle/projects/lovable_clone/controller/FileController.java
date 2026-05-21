@@ -23,13 +23,13 @@ public class FileController {
     @GetMapping
     public ResponseEntity<List<FileNode>> getFileTree(@PathVariable Long projectId) {
         Long userId = 1L;
-        return ResponseEntity.ok(projectFileService.getFileTree(projectId,userId));
+        return ResponseEntity.ok(projectFileService.getFileTree(projectId));
     }
 
     @GetMapping("/{*path}")
     public ResponseEntity<FileContentResponse> getFileByPath(@PathVariable Long projectId, @PathVariable String path) {
         Long userId = 1L;
         // Implementation to get file by path goes here
-        return ResponseEntity.ok(projectFileService.getFileContnt(projectId,path,userId));
+        return ResponseEntity.ok(projectFileService.getFileContnt(projectId,path));
     }
 }
